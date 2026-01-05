@@ -1,0 +1,42 @@
+meta {
+  name: Creator Refresh Token
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://accounts.zoho.in/oauth/v2/token?refresh_token=1000.59dba76cd669206cad6fc4f4ca96f7d7.166cf91d0339b7dc8af4e249948f4093&client_secret=fc839fc3e4e3b313c696c8f8dd39be51505d7b973f&grant_type=refresh_token&client_id=1000.KDPOWXWUWT3HPPN8GPG4UCIXY3SFSQ
+  body: none
+  auth: none
+}
+
+params:query {
+  refresh_token: 1000.59dba76cd669206cad6fc4f4ca96f7d7.166cf91d0339b7dc8af4e249948f4093
+  client_secret: fc839fc3e4e3b313c696c8f8dd39be51505d7b973f
+  grant_type: refresh_token
+  client_id: 1000.KDPOWXWUWT3HPPN8GPG4UCIXY3SFSQ
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+docs {
+  Refreshes the Zoho Creator OAuth access token using the refresh token.
+  
+  **Parameters:**
+  - refresh_token: The refresh token obtained during initial OAuth authorization
+  - client_secret: The client secret from your Zoho app
+  - grant_type: Must be "refresh_token"
+  - client_id: The client ID from your Zoho app
+  
+  **Response:**
+  - access_token: New access token to use for Creator API calls
+  - expires_in: Token expiry time in seconds
+  - token_type: Usually "Bearer"
+  
+  **Notes:**
+  - Use this endpoint to get a fresh access token when the current one expires
+  - Store the new access_token for use in subsequent Creator API calls
+  - Access tokens typically expire after 1 hour
+}

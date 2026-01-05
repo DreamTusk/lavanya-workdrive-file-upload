@@ -1,0 +1,65 @@
+meta {
+  name: Creator to Creator Transfer
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://ps-60054209335.development.catalystserverless.in/server/new_account_integrations_function/creator-to-creator
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "source": {
+      "app_name": "logistics-app",
+      "report_name": "Accident_Detail_Confirmation_V1_Report",
+      "record_id": "10875000018483956",
+      "field_name": "Owner_Licence_Back1"
+    },
+    "destination": {
+      "app_name": "test-claims-management-portal",
+      "report_name": "Claim_Form_Developer_Report",
+      "record_id": "10875000018484365",
+      "field_name": "Owners_Licence_Back"
+    },
+    "upload_file_name": "owner_licence_back.png",
+    "creator_access_token": "1000.dbf89ba8a33101c7269a3b98267d1c06.be26dac7b22513ca455d7ebd390bd838",
+    "is_production": false
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Downloads a file from one Zoho Creator app/record and uploads it to another Zoho Creator app/record.
+  
+  **Required:**
+  - source.app_name: Source app name (link name)
+  - source.report_name: Source report name (link name)
+  - source.record_id: Source record ID containing the file
+  - source.field_name: Source field name with the file attachment
+  - destination.app_name: Destination app name (link name)
+  - destination.report_name: Destination report name (link name)
+  - destination.record_id: Destination record ID to upload the file
+  - destination.field_name: Destination field name for the file attachment
+  - creator_access_token: Zoho Creator OAuth access token with access to both apps
+  
+  **Optional:**
+  - upload_file_name: Custom filename for the uploaded file (defaults to original filename)
+  - is_production: Set to true for production environment, false for development (default: false)
+  
+  **Response:**
+  - Returns success status with source and destination details
+  - Includes the Creator API response for the upload operation
+  
+  **Notes:**
+  - The file is transferred directly from one Creator record to another
+  - The access token must have permissions for both source and destination apps
+  - The destination record must already exist
+  - The destination field must be a file upload type field
+  - Supports both .com (production) and .com.au (development) domains
+}

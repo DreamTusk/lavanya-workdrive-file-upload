@@ -1,0 +1,57 @@
+meta {
+  name: Creator to WorkDrive
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://ps-60054209335.development.catalystserverless.in/server/new_account_integrations_function/upload-to-workdrive
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "app_name": "logistics-app",
+    "report_name": "Accident_Detail_Confirmation_V1_Report",
+    "record_id": "10875000018608349",
+    "field_name": "Owner_Licence_Front",
+    "file_name": "Owner_Licence_Front.png",
+    "workdrive_token": "1000.88bf7584e51fed0b4e094c668ba2edd2.931c3522a392289c9beb3f71eece592c",
+    "workdrive_folder_id": "7yava02803725757748d3b791c19a236aef49",
+    "creator_access_token": "1000.88bf7584e51fed0b4e094c668ba2edd2.931c3522a392289c9beb3f71eece592c",
+    "is_production": false
+  }
+}
+
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  Downloads a file from Zoho Creator and uploads it to Zoho WorkDrive.
+  
+  **Required:**
+  - app_name: Zoho Creator app name (link name)
+  - report_name: Report name in Creator (link name)
+  - record_id: The record ID containing the file
+  - field_name: The field name that contains the file attachment
+  - workdrive_token: Zoho WorkDrive OAuth access token
+  - workdrive_folder_id: Target folder ID in WorkDrive
+  - creator_access_token: Zoho Creator OAuth access token
+  
+  **Optional:**
+  - file_name: Custom filename for the uploaded file (defaults to original filename from Creator)
+  - is_production: Set to true for production environment, false for development (default: false)
+  
+  **Response:**
+  - Returns WorkDrive file details including file ID and metadata
+  - Success status with upload confirmation
+  
+  **Notes:**
+  - The file will be downloaded from Creator and uploaded to WorkDrive in one operation
+  - If a file with the same name exists in the WorkDrive folder, it will be overwritten
+  - Both access tokens must have appropriate scopes for their respective services
+  - Supports both .com (production) and .com.au (development) domains for Creator
+  - WorkDrive API uses .com.au domain by default
+}

@@ -1,0 +1,17 @@
+{
+  "defaults": {
+    "project": {
+      "id": "22501000000010116",
+      "name": "PS"
+    }
+  },
+  "functions": {
+    "targets": ["new_account_integrations_function"],
+    "modules": [
+      {
+        "name": "new_account_integrations_function",
+        "path": "functions/new_account_integrations_function"
+      }
+    ]
+  }
+}

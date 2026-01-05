@@ -1,0 +1,11 @@
+{
+	"deployment": {
+		"name": "new_account_integrations_function",
+		"stack": "node20",
+		"type": "advancedio",
+		"env_variables": {}
+	},
+	"execution": {
+		"main": "index.js"
+	}
+}

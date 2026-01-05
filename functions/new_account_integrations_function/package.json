@@ -1,0 +1,15 @@
+{
+	"name": "new_account_integrations_function",
+	"version": "1.0.0",
+	"main": "index.js",
+	"author": "your_email@example.com",
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"dependencies": {
+		"form-data": "^4.0.0",
+		"jimp": "^0.22.12",
+		"pdf-lib": "^1.17.1",
+		"zcatalyst-sdk-node": "latest"
+	}
+}

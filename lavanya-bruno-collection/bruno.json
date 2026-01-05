@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Lavanya APIs",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
